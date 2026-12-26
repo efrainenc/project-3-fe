@@ -17,7 +17,7 @@ const Profile= ({user, loggedIn, createFollow})=>{
   const [refreshPage, setRefreshPage] = useState(false) // TODO refresh page when post component submits
 
   // API BASE URL to Heroku BE.
-  const BASE_URL= "https://foto-book.herokuapp.com/";
+  const BASE_URL= `${process.env.REACT_APP_API_URL}/`;
   const postURL = BASE_URL + 'post';
   const profileURL = BASE_URL + 'profile';
   const followURL = BASE_URL + 'follow';

@@ -14,7 +14,7 @@ const Home= ({user, loggedIn})=>{
 
   // useEffect to store post JSON as setPost state
   const fetchPost= async()=>{
-    try{const res= await fetch("https://foto-book.herokuapp.com/post")
+    try{const res= await fetch(`${process.env.REACT_APP_API_URL}/post`)
         const allPost= await res.json()
         setPost(allPost)
     }catch(err){console.log(err)}
@@ -22,7 +22,7 @@ const Home= ({user, loggedIn})=>{
 
   // Fetches Users.
   const fetchProfile= async()=>{
-    try{const res= await fetch("https://foto-book.herokuapp.com/profile")
+    try{const res= await fetch(`${process.env.REACT_APP_API_URL}/profile`)
         const getProfiles= await res.json()
         setAllProfiles(getProfiles)
     }catch(err){console.log(err)}

@@ -18,8 +18,8 @@ const Comment = ({post, user}) => {
     owner: `${user._id}`
   });
 
-  const commentURL = 'https://foto-book.herokuapp.com/comment/'
-  const postURL = `https://foto-book.herokuapp.com/post/${id}`
+  const commentURL = `${process.env.REACT_APP_API_URL}/comment/`
+  const postURL = `${process.env.REACT_APP_API_URL}/post/${id}`
 
   const getCurrentPost= async()=>{
     try{const res= await fetch(postURL);

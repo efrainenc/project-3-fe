@@ -13,7 +13,7 @@ const Post=({setRefreshPageState})=>{
     title: "",
   });
   // API BASE URL to Heroku BE.
-  const postURL= "https://foto-book.herokuapp.com/post";
+  const postURL= `${process.env.REACT_APP_API_URL}/post`;
 
   // Fetches all posts.
   const fetchPosts= async()=>{
@@ -24,7 +24,7 @@ const Post=({setRefreshPageState})=>{
   }
   // Fetches Users.
   const fetchProfile= async()=>{
-    try{const res= await fetch("https://foto-book.herokuapp.com/profile")
+    try{const res= await fetch(`${process.env.REACT_APP_API_URL}/profile`)
         const getProfiles= await res.json()
         setAllProfiles(getProfiles)
     }catch(err){console.log(err)}
